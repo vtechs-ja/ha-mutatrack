@@ -352,7 +352,8 @@ separately configured on the HA instance:
   `media_player.office_ma_homeboom_ma_snapcast`, MA's Snapcast player on the
   HA machine's sound card). The automation calls
   `music_assistant.play_announcement`. (Before 2026-11-26 it used
-  `tts.speak` into `media_player.vlc_telnet`; that still works as a fallback.)
+  `tts.speak` into `media_player.vlc_telnet`; the VLC integration was removed
+  2026-11-26.)
 - **`sun` integration** — core HA, enabled by default, no setup needed.
   Supplies `sun.sun`'s `next_rising`/`next_setting` attributes.
 - MutaTrack's own sensors (`battsoc`, load-rate sensors) — from this

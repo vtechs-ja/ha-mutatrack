@@ -46,13 +46,25 @@ Approach: MA is the hub; bring in other pieces only for something MA can't do.
 
 ## Leftovers and open items
 
-- **VLC** (`media_player.vlc_telnet`, `vlc_telnet` integration) is no longer used
-  by the announcement. The VLC app was stopped by the owner; the integration is
-  still configured and can be removed. It remains a possible `tts.speak` fallback.
-- **Stale Snapcast entities:** `54105329_snapcast`, `_2`, `_3` (unavailable) and
-  `snapcast_client_2`, `_3`, `_4` (unavailable/off), plus two offline clients in
-  `default` groups on the Snapserver. They come from HA's Snapcast integration and
-  can be cleaned up; HA's Snapcast integration duplicates what MA already exposes.
+- **Cleanup done 2026-11-26:**
+  - The `vlc_telnet` integration was removed (`media_player.vlc_telnet` is gone).
+    The VLC *add-on* (`update.vlc_update` still shows) was left alone; stop or
+    uninstall it from the add-on page if wanted. The two disabled automations that
+    spoke through VLC ("Hydropbay Sunrise", "Hydrobay Sunset", config ids
+    `1775064781236`, `1775064868904`) now call `music_assistant.play_announcement`
+    on the MA player (same pattern as the power announcement) and are still
+    disabled. They are not exported under `ha-config/automations/`.
+  - Two offline duplicate clients (`54105329-snapcast`) were deleted from the
+    Snapserver, which removed `snapcast_client_3` and `_4`; the leftover
+    `snapcast_client_2` registry entry was removed. The one connected client was
+    untouched.
+- **Still left (MA-side orphans):** `media_player.54105329_snapcast`, `_2`, `_3`
+  and their `button.*_favorite_current_song*` entities belong to the
+  `music_assistant` integration (old MA players for past Snapcast clients), shown
+  unavailable. Remove them from MA's Settings → Players, not from HA, or MA will
+  recreate them. HA's separate Snapcast integration is still installed (it supplies
+  the working "HA SnapCast" client entity); it could be removed since MA exposes
+  the same player, but nothing was changed there.
 - **Is the standalone `54105329_snapcast` add-on running?** Only MA's Snapserver
   was seen advertising. Not confirmed either way (Supervisor API refused the HA
   token).
