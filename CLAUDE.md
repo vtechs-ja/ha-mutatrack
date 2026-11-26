@@ -54,6 +54,8 @@ calls without explicit direction.
 - [docs/ha-dashboards.md](docs/ha-dashboards.md) — HA dashboards built on
   top of MutaTrack's sensors (the "Sundial" dashboard), with an export
   under `ha-config/dashboards/`.
+- [docs/ha-audio.md](docs/ha-audio.md) — HA audio setup: Music Assistant, Snapcast,
+  duck-and-restore announcements, Spotify Connect; goal state and open items
 - [docs/ha-servers.md](docs/ha-servers.md) — HA start/stop control of the frankenmac and
   codey servers (WoL + SSH poweroff), YAML under `ha-config/servers/`; applied 2026-09-30
 
