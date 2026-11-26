@@ -58,13 +58,19 @@ Approach: MA is the hub; bring in other pieces only for something MA can't do.
     Snapserver, which removed `snapcast_client_3` and `_4`; the leftover
     `snapcast_client_2` registry entry was removed. The one connected client was
     untouched.
-- **Still left (MA-side orphans):** `media_player.54105329_snapcast`, `_2`, `_3`
-  and their `button.*_favorite_current_song*` entities belong to the
-  `music_assistant` integration (old MA players for past Snapcast clients), shown
-  unavailable. Remove them from MA's Settings → Players, not from HA, or MA will
-  recreate them. HA's separate Snapcast integration is still installed (it supplies
-  the working "HA SnapCast" client entity); it could be removed since MA exposes
-  the same player, but nothing was changed there.
+- **MA-side orphans cleared 2026-11-26:** the old MA players for past Snapcast
+  clients were removed in MA by the owner, then their stale HA entities
+  (`media_player.54105329_snapcast`, `_2`, `_3` and three `favorite_current_song`
+  buttons) were removed from the HA registry. Remaining audio entities:
+  `media_player.office_ma_homeboom_ma_snapcast` (MA player),
+  `media_player.54105329_snapcast_snapcast_client` (HA Snapcast integration client)
+  and `button.office_ma_homeboom_favorite_current_song`.
+- **HA's Snapcast integration:** kept on purpose. Nothing uses its entity
+  (checked live automations, scripts and dashboards), and MA covers volume and
+  mute for the same speaker, but the integration adds `snapcast.set_latency`
+  (per-client sync delay, likely needed for goal 5), `snapshot` and `restore`.
+  Remove it after the multi-room work if unused; re-add pointing at
+  `192.168.50.242:1705`.
 - **Is the standalone `54105329_snapcast` add-on running?** Only MA's Snapserver
   was seen advertising. Not confirmed either way (Supervisor API refused the HA
   token).
