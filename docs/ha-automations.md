@@ -71,8 +71,8 @@ cut over 2026-08-22 to the phrasing developed in the trial
   `tts.speak` → `media_player.vlc_telnet`. MA ducks and restores music, plays a
   pre-announce chime (`use_pre_announce: true`), and `announce_volume` follows the
   MA player's volume (fallback 30). Tested by hand with music playing: duck,
-  announce, restore all fine, level right. **Not yet seen on a real battery
-  crossing.** VLC is no longer used by this automation; if MA is down, announcements
+  announce, restore all fine, level right. **Confirmed on a real battery
+  crossing 2026-11-26 16:13 UTC** (SOC reached 70%; automation ran, no errors logged, owner heard it). VLC is no longer used by this automation; if MA is down, announcements
   are silent.
 - The old daily-summary automation
   (`mutatrack_daily_summary_via_ollama.yaml.deleted`, formerly config id

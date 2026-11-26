@@ -12,8 +12,22 @@ MutaTrack integration code; lives here with the other HA-side config.
 | WoL | `Wake-on: g` confirmed, survived a reboot | confirmed 2026-09-30 (woke from off); BIOS "Wake on LAN" (OptiPlex 790) already set |
 | SSH | `ssh.socket` active | `sshd` on, owner key authorized; `ssh codey` alias here; no `ha-control` user/key from HA yet |
 
+## megamind (added 2026-11-05, NOT yet applied to live HA)
+
+| | megamind |
+| --- | --- |
+| IP | 192.168.50.81 |
+| MAC | `f4:8e:38:98:b2:7f` (`enp0s31f6`) |
+| WoL | NIC supports `g` (`pumbg`) but was **`Wake-on: d` (disabled)** on 2026-11-05; needs `ethtool -s enp0s31f6 wol g` made persistent (`.link` file or NetworkManager), plus BIOS WoL on; then test a long-off wake |
+| SSH | port 22 reachable from the devbox; `ha-control` user/key and sudoers rule not yet created |
+
+`servers.yaml` has `shell_command.megamind_poweroff` and `switch.megamind`. To
+apply: run the "Setup steps" section's per-server commands on megamind (poweroff
+sudoers rule only), copy the updated package to `/config/packages/servers.yaml`,
+check configuration, restart HA. Then test off and on, and record the result here.
+
 Config: `ha-config/servers/servers.yaml` (shell commands, `wake_on_lan` switches
-`switch.frankenmac` and `switch.codey`, plus `script.frankenmac_shutdown`; on =
+`switch.frankenmac`, `switch.codey` and `switch.megamind`, plus `script.frankenmac_shutdown`; on =
 magic packet, off = `systemctl poweroff` over SSH; state from ping).
 
 ## frankenmac: suspend tried and reverted (2026-10-19)

@@ -10,7 +10,8 @@
 # codey MAC confirmed by owner 2026-09-30.
 #
 # Resulting entities:
-#   switch.frankenmac / switch.codey  on = wake (magic packet), off = poweroff
+#   switch.frankenmac / switch.codey / switch.megamind
+#                                     on = wake (magic packet), off = poweroff
 #                                     over SSH; state comes from ping to `host`
 #   script.frankenmac_shutdown        same poweroff as the switch's off action
 #   shell_command.<name>_poweroff     callable directly from automations
@@ -40,6 +41,12 @@ shell_command:
     ssh -i /config/.ssh/ha_servers -o UserKnownHostsFile=/config/.ssh/known_hosts
     -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -o BatchMode=yes
     ha-control@192.168.50.102 sudo /usr/bin/systemctl poweroff
+  # megamind (Conductor's controller after the cutover). Added 2026-11-05: needs the ha-control account (conductor repo, kit role ha_control,
+  # tag ha_control) with HA's public key, and BIOS "Wake on LAN" enabled. Conductor can also switch peers on and off itself (its own restricted key).
+  megamind_poweroff: >-
+    ssh -i /config/.ssh/ha_servers -o UserKnownHostsFile=/config/.ssh/known_hosts
+    -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -o BatchMode=yes
+    ha-control@192.168.50.81 sudo /usr/bin/systemctl poweroff
 
 # Full shutdown of frankenmac. WARNING: waking from a full shutdown is currently
 # unreliable (WoL fails after ~1 min off), so use this only when the owner can
@@ -66,3 +73,10 @@ switch:
     broadcast_address: 192.168.50.255
     turn_off:
       action: shell_command.codey_poweroff
+  - platform: wake_on_lan
+    name: megamind
+    mac: "f4:8e:38:98:b2:7f"     # enp0s31f6 (read from the machine 2026-11-05); WoL itself still to be confirmed after BIOS and ethtool
+    host: 192.168.50.81
+    broadcast_address: 192.168.50.255
+    turn_off:
+      action: shell_command.megamind_poweroff
