@@ -66,8 +66,14 @@ cut over 2026-08-22 to the phrasing developed in the trial
   call. Earlier trial versions (v1-v4) called `ai_task.generate_data`
   (Ollama) instead; see the "Model capability findings" section below for
   why that was rolled back.
-- Spoken via `tts.speak` (`tts.piper` → `media_player.vlc_telnet`), same as
-  before the cutover — only the message template changed.
+- Spoken via `music_assistant.play_announcement` (`tts.piper` →
+  `media_player.office_ma_homeboom_ma_snapcast`), changed 2026-11-26 from
+  `tts.speak` → `media_player.vlc_telnet`. MA ducks and restores music, plays a
+  pre-announce chime (`use_pre_announce: true`), and `announce_volume` follows the
+  MA player's volume (fallback 30). Tested by hand with music playing: duck,
+  announce, restore all fine, level right. **Not yet seen on a real battery
+  crossing.** VLC is no longer used by this automation; if MA is down, announcements
+  are silent.
 - The old daily-summary automation
   (`mutatrack_daily_summary_via_ollama.yaml.deleted`, formerly config id
   `1785417591353`) has also been deleted from the instance — it's fully
@@ -342,10 +348,11 @@ None of these are part of `custom_components/mutatrack/` — they must be
 separately configured on the HA instance:
 
 - **Piper TTS** (`tts.piper`) — HA's built-in Piper integration.
-- **A media player entity** to speak through (this install uses
-  `media_player.vlc_telnet` — a VLC instance exposed via the VLC Telnet
-  integration). Substitute any media player entity that supports
-  `tts.speak`.
+- **Music Assistant** with a player to speak through (this install uses
+  `media_player.office_ma_homeboom_ma_snapcast`, MA's Snapcast player on the
+  HA machine's sound card). The automation calls
+  `music_assistant.play_announcement`. (Before 2026-11-26 it used
+  `tts.speak` into `media_player.vlc_telnet`; that still works as a fallback.)
 - **`sun` integration** — core HA, enabled by default, no setup needed.
   Supplies `sun.sun`'s `next_rising`/`next_setting` attributes.
 - MutaTrack's own sensors (`battsoc`, load-rate sensors) — from this

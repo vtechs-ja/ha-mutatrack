@@ -2,6 +2,10 @@
 # (config id 1784346579944). Spoken TTS announcement, fires each time
 # battery SOC crosses a new 10% boundary.
 #
+# REVISED 2026-11-26: speaks through Music Assistant (play_announcement) instead of
+# tts.speak -> VLC, so it ducks and restores any music playing; volume follows the
+# MA player's volume. Applied live via the config API.
+#
 # CUT OVER 2026-08-22: message template replaced with the static randomized
 # phrasing developed/validated in power_comfort_announcement_trial.yaml.deleted
 # (v5) — see docs/ha-automations.md for the full trial history (bug fixes,
@@ -87,12 +91,14 @@ conditions:
     value_template: >
       {{ (trigger.from_state.state | int(0) // 10) != (trigger.to_state.state | int(0) // 10) }}
 actions:
-  - action: tts.speak
+  - action: music_assistant.play_announcement
     target:
-      entity_id: tts.piper
+      entity_id: media_player.office_ma_homeboom_ma_snapcast
     data:
-      cache: true
-      media_player_entity_id: media_player.vlc_telnet
+      tts_entity_id: tts.piper
+      use_pre_announce: true        # the chime; set false to drop it
+      announce_volume: >
+        {{ ((state_attr('media_player.office_ma_homeboom_ma_snapcast', 'volume_level') | float(0.3)) * 100) | round(0) | int }}
       message: >
         {% set soc = trigger.to_state.state | int(0) %}
         {% set is_rising = trigger.to_state.state | int(0) > trigger.from_state.state | int(0) %}
