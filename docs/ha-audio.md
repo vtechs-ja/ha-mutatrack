@@ -39,6 +39,10 @@ Approach: MA is the hub; bring in other pieces only for something MA can't do.
   plugin in MA fixed it** (owner, 2026-11-26). Likely stale credentials; the
   exact cause was not captured. If it recurs: reconfigure/re-login the plugin in
   MA first.
+  **Announcement over Spotify Connect confirmed 2026-11-26** (hand test while an
+  audiobook played at volume 0.66, `announce_volume` 66): worked, owner confirmed.
+  The player entity briefly goes `idle` then back to `playing` around an
+  announcement; that's normal.
 
 ## Leftovers and open items
 
